@@ -70,7 +70,8 @@ export const projects: Project[] = [
     tags: ['Produto digital', 'iOS e Android', 'Setor público', 'Premiado'],
     context:
       'Aplicativo mobile de segurança e proteção para mulheres, desenvolvido em parceria com a Secretaria da Mulher de João Pessoa.',
-    objective: ph('objetivo do produto e do projeto, sem dados confidenciais'),
+    objective:
+      'Ser o aplicativo central da Secretaria da Mulher de João Pessoa: atender e proteger não só as mulheres com medida protetiva acompanhadas pela Ronda Maria da Penha, mas também funcionar como canal de informação e de agendamento dos serviços do Centro de Referência da Mulher da prefeitura.',
     role: 'Gerente de Projetos Sênior (freelance), desde 04/2025. Gestão da entrega e organização do trabalho de uma equipe técnica multidisciplinar no desenvolvimento do aplicativo iOS e Android, desde a concepção.',
     challenges: [
       'Alinhar requisitos e feedbacks entre usuárias, equipe técnica e a Secretaria.',
@@ -79,6 +80,7 @@ export const projects: Project[] = [
       'Equilibrar prazo e qualidade, garantindo que cada decisão de produto fosse bem fundamentada.',
     ],
     execution: [
+      'Levantamento e documentação de requisitos junto à Secretaria, à equipe técnica e às usuárias.',
       'Planejamento de sprints, distribuição de tarefas e acompanhamento de prazos e progresso.',
       'Entrevistas com usuários, reuniões com stakeholders e apresentação de resultados.',
       'Treinamento para implantação e validação do produto a cada iteração.',
