@@ -151,7 +151,7 @@ export const projects: Project[] = [
     ],
     results: [
       'Acompanhamento de 7 Work Packages e monitoramento de 43 entregas previstas.',
-      'Realização do primeiro workshop da primeira fase do projeto, que segue em desenvolvimento (primeiros 6 meses concluídos).',
+      '1º Workshop de Resultados Parciais (09/12, FOUSP/USP): apresentação dos resultados do WP da UFPB, com vídeo preparado pela equipe, e troca com as equipes das demais instituições. O projeto segue em desenvolvimento (primeiros 6 meses concluídos).',
     ],
   },
   {
