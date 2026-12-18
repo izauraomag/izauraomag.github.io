@@ -1,4 +1,4 @@
-// Conteúdo do portfólio, baseado no CV. Itens "[PREENCHER: ...]" são placeholders.
+// Conteúdo do portfólio, baseado no CV.
 // Não inclua dados confidenciais dos projetos.
 
 export const profile = {
@@ -53,7 +53,6 @@ export interface Project {
   results: string[]
 }
 
-const ph = (t: string) => `[PREENCHER: ${t}]`
 
 export const projects: Project[] = [
   {
@@ -71,7 +70,7 @@ export const projects: Project[] = [
     tags: ['IA', 'SaaS', 'Squads', 'Dados'],
     context:
       'Music.ai (aplicativo Moises): empresa multinacional de tecnologia, com aplicativo de mais de 70 milhões de usuários.',
-    objective: ph('objetivo das iniciativas que você coordenou'),
+    objective: 'Variava conforme a iniciativa. Em lançamentos de features e de um novo plano de pagamento, o foco era a adoção por novos usuários e o aumento de receita. No acompanhamento do suporte, mitigar erros e reclamações, priorizá-los e manter um tracking que evitasse problemas críticos no ar. No CMS de feature announcements, aumentar o conhecimento e o retorno dos usuários às features.',
     role: 'Project Coordinator na Music.ai (04/2024 a 03/2025), após atuar como Engenheira de QA Sênior (07/2022 a 04/2024). Integrante do time de produto, atuando principalmente com o time web: ponte entre backend e mobile, participação em ações com design, recebimento e entrega de demandas de growth e acompanhamento do time de customer support para transformar reclamações em melhorias.',
     challenges: [
       'Alinhar prioridades entre múltiplas áreas e OKRs.',
@@ -85,6 +84,7 @@ export const projects: Project[] = [
     ],
     results: [
       'Entrega de CMS para anúncios e comunicados no aplicativo, reduzindo a dependência contínua de engenharia.',
+      'Feature announcements: aumento de mais de 50% no retorno à feature após o primeiro clique via anúncio, e a maioria dos usuários que recebeu o anúncio clicou no call to action e conheceu a feature.',
       'Apple App Store Award: iPad App do Ano 2024 (Music.ai).',
     ],
   },
@@ -138,7 +138,7 @@ export const projects: Project[] = [
     tags: ['Saúde digital', 'Sete instituições', 'Coordenação'],
     context:
       'Projeto CLUSTER-19: projeto nacional de saúde digital, com sete instituições participantes e duração de 24 meses.',
-    objective: ph('objetivo do projeto'),
+    objective: 'Desenvolver, validar e implantar uma rede nacional integrada de telessaúde avançada, com diagnóstico e monitoramento inteligentes, para ampliar o acesso a cuidados especializados de alta complexidade. A rede usa inteligência artificial para melhorar a precisão dos diagnósticos e tecnologias convergentes para aumentar a capacidade de resposta do SUS, de forma que as soluções sejam incorporadas ao próprio SUS.',
     role: 'Project Manager Specialist (freelance), desde 04/2026. Coordenação das atividades de desenvolvimento, conectando necessidades institucionais e equipes técnicas.',
     challenges: [
       'Alinhar expectativas e prioridades entre sete instituições.',
@@ -151,7 +151,7 @@ export const projects: Project[] = [
     ],
     results: [
       'Acompanhamento de 7 Work Packages e monitoramento de 43 entregas previstas.',
-      ph('resultados concretos já alcançados, se houver'),
+      'Realização do primeiro workshop da primeira fase do projeto, que segue em desenvolvimento (primeiros 6 meses concluídos).',
     ],
   },
   {
@@ -168,7 +168,8 @@ export const projects: Project[] = [
     objective: 'Tornar computadores, celulares e plataformas Web mais acessíveis para as pessoas surdas, oferecendo conteúdo em Libras, a sua língua natural de comunicação.',
     role: 'Líder da Equipe de Desenvolvimento no LAVID/UFPB (01/2021 a 12/2021). Gestão da equipe e alinhamento de prioridades com stakeholders públicos.',
     challenges: [
-      ph('principais desafios do projeto'),
+      'Remodelação dos avatares, uma etapa tecnicamente difícil.',
+      'Rodar uma aplicação Unity no app: sem time para duas aplicações nativas, foi preciso uma única aplicação para iOS e Android.',
     ],
     execution: [
       'Remodelação dos avatares Ícaro e Hozana.',
@@ -180,8 +181,9 @@ export const projects: Project[] = [
     ],
     results: [
       'Novo avatar infantil (Guga) e avatares remodelados entregues.',
-      'App refatorado e relançado; Libraskê desenvolvido e entregue.',
-      ph('métricas de impacto e alcance, se houver'),
+      'App refatorado e relançado; o Libraskê foi desenvolvido, mas ainda não havia sido lançado quando ela deixou o projeto.',
+      'Ampliação da gama de avatares disponíveis no VLibras.',
+      'O VLibras segue sendo reconhecido: vencedor do Zero Project 2024, prêmio internacional de acessibilidade (fonte: UFPB/LAVID).'
     ],
   },
 ]
