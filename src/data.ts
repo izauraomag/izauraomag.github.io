@@ -94,20 +94,26 @@ export const projects: Project[] = [
     slug: 'moises-ai',
     category: 'Product & Project Management | AI | SaaS',
     highlights: ['Coordenação de squads.', 'CMS de comunicação in-app.', 'Padronização de tracking.', 'A/B testing e feature flags.'],
-    images: [], // ex.: ['/projects/moises-ai/01.png'], arquivos em public/projects/moises-ai/
+    images: [
+      '/projects/moises-ai/01.png',
+      '/projects/moises-ai/02.png',
+      '/projects/moises-ai/03.png',
+      '/projects/moises-ai/04.png',
+    ],
     name: 'Moises.ai',
     tagline: 'Gestão de projetos em uma plataforma de música com IA.',
     tags: ['IA', 'SaaS', 'Squads', 'Dados'],
     context:
       'Music.ai (aplicativo Moises): empresa multinacional de tecnologia, com aplicativo de mais de 70 milhões de usuários.',
     objective: ph('objetivo das iniciativas que você coordenou'),
-    role: 'Coordenadora de Projetos (04/2024 a 03/2025), após atuar como Engenheira de QA Sênior (07/2022 a 04/2024). Coordenação de squads de desenvolvimento, em parceria com back-end, growth e UX, da definição à entrega de funcionalidades.',
+    role: 'Project Coordinator na Music.ai (04/2024 a 03/2025), após atuar como Engenheira de QA Sênior (07/2022 a 04/2024). Integrante do time de produto, atuando principalmente com o time web: ponte entre backend e mobile, participação em ações com design, recebimento e entrega de demandas de growth e acompanhamento do time de customer support para transformar reclamações em melhorias.',
     challenges: [
       'Alinhar prioridades entre múltiplas áreas e OKRs.',
       'Trabalhar com times e stakeholders internacionais em português e inglês.',
     ],
     execution: [
       'Planejamento de prioridades, cerimônias ágeis e remoção de bloqueios.',
+      'Criação, para o time de CS, de uma estrutura em que um bot envia ao Slack os trending topics do Zendesk, para o time de produto acompanhar o que os usuários reportam.',
       'Acompanhamento de entregas e releases no Jira e no Linear, com controle de rollout por feature flags.',
       'Padronização de event tracking com PostHog e BigQuery e implementação de A/B testing para apoiar decisões baseadas em dados.',
     ],
@@ -127,7 +133,7 @@ export const projects: Project[] = [
     context:
       'Projeto CLUSTER-19: projeto nacional de saúde digital, com sete instituições participantes e duração de 24 meses.',
     objective: ph('objetivo do projeto'),
-    role: 'Especialista em Gestão de Projetos (freelance), desde 04/2026. Coordenação das atividades de desenvolvimento, conectando necessidades institucionais e equipes técnicas.',
+    role: 'Project Manager Specialist (freelance), desde 04/2026. Coordenação das atividades de desenvolvimento, conectando necessidades institucionais e equipes técnicas.',
     challenges: [
       'Alinhar expectativas e prioridades entre sete instituições.',
       'Gerenciar dependências e impedimentos entre 7 Work Packages.',
@@ -169,7 +175,7 @@ export const projects: Project[] = [
 export const experience = [
   {
     company: 'ReNTAI, Projeto CLUSTER-19',
-    role: 'Especialista em Gestão de Projetos (freelance)',
+    role: 'Project Manager Specialist (freelance)',
     period: '04/2026 – Atual',
     project: 'ReNTAI',
     responsibilities: [
@@ -194,7 +200,7 @@ export const experience = [
   },
   {
     company: 'Music.ai (aplicativo Moises)',
-    role: 'Coordenadora de Projetos',
+    role: 'Project Coordinator',
     period: '04/2024 – 03/2025',
     project: 'Moises.ai',
     responsibilities: [
