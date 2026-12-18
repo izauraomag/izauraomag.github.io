@@ -16,6 +16,7 @@ function ScrollManager() {
 
 function RevealManager() {
   const { pathname } = useLocation()
+  const { lang } = useLang()
   useEffect(() => {
     const els = document.querySelectorAll('[data-reveal]')
     const io = new IntersectionObserver(
@@ -30,7 +31,7 @@ function RevealManager() {
     )
     els.forEach((el) => io.observe(el))
     return () => io.disconnect()
-  }, [pathname])
+  }, [pathname, lang])
   return null
 }
 
