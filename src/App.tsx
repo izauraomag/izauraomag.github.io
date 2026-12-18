@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { BrowserRouter, Link, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom'
-import { about, education, experience, recognitions, journey, profile, projects, skills } from './data'
+import { LangProvider, useLang } from './i18n'
 
 function ScrollManager() {
   const { pathname, hash } = useLocation()
@@ -38,35 +38,34 @@ const pad = (n: number) => String(n).padStart(2, '0')
 const cats = (c: string) => c.split('|').map((s) => s.trim())
 
 function Header() {
-  const links = [
-    ['Sobre', '/#sobre'],
-    ['Projetos', '/#projetos'],
-    ['Experiência', '/#experiencia'],
-    ['Contato', '/#contato'],
-  ]
+  const { c: { profile }, t, lang, setLang } = useLang()
   return (
     <header className="header">
       <Link to="/" className="brand">{profile.name}</Link>
-      <nav className="nav" aria-label="Principal">
-        {links.map(([label, to]) => (
+      <nav className="nav" aria-label={t.navLabel}>
+        {t.nav.map(([label, to]) => (
           <Link key={to} to={to}>{label}</Link>
         ))}
+        <button type="button" className="lang-switch" onClick={() => setLang(lang === 'pt' ? 'en' : 'pt')} aria-label={t.switchLabel} lang={lang === 'pt' ? 'en' : 'pt'}>
+          {t.switchTo}
+        </button>
       </nav>
     </header>
   )
 }
 
 function Footer() {
+  const { c: { profile }, t } = useLang()
   return (
     <footer className="footer" id="contato">
       <div className="footer-top">
         <p className="serif big-note">
-          {profile.relocation}. <em>Vamos conversar?</em>
+          {profile.relocation}. <em>{t.letsTalk}</em>
         </p>
         <ul className="contact-list">
-          <li><span>E-mail</span><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+          <li><span>{t.email}</span><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
           <li><span>LinkedIn</span><a href={profile.linkedin} target="_blank" rel="noreferrer">linkedin.com/in/izauramag</a></li>
-          <li><span>Localização</span>{profile.location}</li>
+          <li><span>{t.location}</span>{profile.location}</li>
         </ul>
       </div>
       <div className="giant" aria-hidden="true">Izaura Magalhães</div>
@@ -79,12 +78,13 @@ function Footer() {
 }
 
 function Home() {
+  const { c: { about, education, experience, recognitions, journey, profile, projects, skills }, t } = useLang()
   return (
     <>
       <section className="hero">
         <div className="hero-meta">
           <span>{profile.positioning}</span>
-          <span>{profile.location} · disponível para São Paulo</span>
+          <span>{profile.location} · {t.available}</span>
         </div>
         <h1 className="giant-name">
           Izaura <em className="serif">Magalhães</em>
@@ -93,15 +93,15 @@ function Home() {
           <p className="hero-statement">{profile.headline}</p>
           <p className="hero-summary">{profile.summary}</p>
           <div className="hero-actions">
-            <a className="link-red serif" href="#contato">Entrar em contato</a>
-            <a className="link-line" href="#projetos">Ver projetos ↓</a>
+            <a className="link-red serif" href="#contato">{t.contactCta}</a>
+            <a className="link-line" href="#projetos">{t.seeProjects}</a>
           </div>
         </div>
       </section>
 
       <section id="sobre" className="block">
         <div className="block-head" data-reveal>
-          <h2>Sobre <em className="serif">mim</em></h2>
+          <h2>{t.about[0]}<em className="serif">{t.about[1]}</em></h2>
           <span className="index">/01</span>
         </div>
         <div className="story">
@@ -125,11 +125,11 @@ function Home() {
           </ol>
           <div className="facts" data-reveal>
             <div>
-              <h3 className="label">Formação</h3>
+              <h3 className="label">{t.education}</h3>
               <ul>{education.map((e) => <li key={e}>{e}</li>)}</ul>
             </div>
             <div>
-              <h3 className="label">Reconhecimentos</h3>
+              <h3 className="label">{t.recognitions}</h3>
               <ul>{recognitions.map((r) => <li key={r}>{r}</li>)}</ul>
             </div>
           </div>
@@ -139,7 +139,7 @@ function Home() {
 
       <section id="projetos" className="block">
         <div className="block-head" data-reveal>
-          <h2>Projetos em <em className="serif">destaque</em></h2>
+          <h2>{t.projects[0]}<em className="serif">{t.projects[1]}</em></h2>
           <span className="index">/{pad(projects.length)}</span>
         </div>
         <div className="project-grid">
@@ -162,7 +162,7 @@ function Home() {
 
       <section id="experiencia" className="block">
         <div className="block-head" data-reveal>
-          <h2>Experiência <em className="serif">profissional</em></h2>
+          <h2>{t.experience[0]}<em className="serif">{t.experience[1]}</em></h2>
           <span className="index">/{pad(experience.length)}</span>
         </div>
         <ol className="timeline">
@@ -176,21 +176,21 @@ function Home() {
                   <p className="tcompany">{e.company}</p>
                 </div>
                 <div className="tdetail">
-                  {proj && <Link className="link-line" to={`/projetos/${proj.slug}`}>Ver case: {proj.name} →</Link>}
+                  {proj && <Link className="link-line" to={`/projetos/${proj.slug}`}>{t.seeCase} {proj.name} →</Link>}
                 </div>
               </li>
             )
           })}
         </ol>
         <div className="exp-links" data-reveal>
-          <a className="link-line" href={profile.linkedin} target="_blank" rel="noreferrer">Ver LinkedIn ↗</a>
-          <a className="link-line" href="/CV_Izaura_Magalhaes.pdf" target="_blank" rel="noreferrer">Baixar currículo (PDF) ↓</a>
+          <a className="link-line" href={profile.linkedin} target="_blank" rel="noreferrer">{t.linkedin}</a>
+          <a className="link-line" href="/CV_Izaura_Magalhaes.pdf" target="_blank" rel="noreferrer">{t.resume}</a>
         </div>
       </section>
 
       <section id="competencias" className="block">
         <div className="block-head" data-reveal>
-          <h2>Compe<em className="serif">tências</em></h2>
+          <h2>{t.skills[0]}<em className="serif">{t.skills[1]}</em></h2>
         </div>
         <div className="skills" data-reveal>
           {skills.map((s) => (
@@ -206,23 +206,18 @@ function Home() {
 }
 
 function ProjectPage() {
+  const { c: { projects }, t } = useLang()
   const { slug } = useParams()
   const index = projects.findIndex((p) => p.slug === slug)
   if (index < 0) return <Navigate to="/" replace />
   const p = projects[index]
   const next = projects[(index + 1) % projects.length]
-  const blocks: [string, string | string[]][] = [
-    ['Contexto', p.context],
-    ['Objetivo', p.objective],
-    ['Meu papel', p.role],
-    ['Desafios', p.challenges],
-    ['Execução', p.execution],
-    ['Resultados', p.results],
-  ]
+  const bodies: (string | string[])[] = [p.context, p.objective, p.role, p.challenges, p.execution, p.results]
+  const blocks: [string, string | string[]][] = t.blocks.map((title, i) => [title, bodies[i]])
   const [cover, ...rest] = p.images
   return (
     <article className="case">
-      <Link to="/#projetos" className="back">← Todos os projetos</Link>
+      <Link to="/#projetos" className="back">{t.back}</Link>
       <div className="case-head">
         <span className="index">/{pad(index + 1)}</span>
         <h1>{p.name}</h1>
@@ -254,7 +249,7 @@ function ProjectPage() {
         </div>
       )}
       <Link to={`/projetos/${next.slug}`} className="next">
-        <span className="label">Próximo projeto</span>
+        <span className="label">{t.next}</span>
         <span className="next-name">{next.name} <span className="arrow">↗</span></span>
       </Link>
     </article>
@@ -263,6 +258,7 @@ function ProjectPage() {
 
 export default function App() {
   return (
+    <LangProvider>
     <BrowserRouter>
       <ScrollManager />
       <RevealManager />
@@ -276,5 +272,6 @@ export default function App() {
       </main>
       <Footer />
     </BrowserRouter>
+    </LangProvider>
   )
 }

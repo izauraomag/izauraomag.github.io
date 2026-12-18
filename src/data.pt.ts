@@ -187,7 +187,7 @@ export const projects: Project[] = [
     ],
     results: [
       'Novo avatar infantil (Guga) e avatares remodelados entregues.',
-      'App refatorado e relançado; o Libraskê foi desenvolvido, mas ainda não havia sido lançado quando ela deixou o projeto.',
+      'App refatorado e relançado; o Libraskê foi desenvolvido, mas ainda não havia sido lançado ao fim da minha atuação no projeto.',
       'Ampliação da gama de avatares disponíveis no VLibras.',
       'Reconhecimento ao projeto (não individual): vencedor do Zero Project 2024, prêmio internacional de acessibilidade (fonte: UFPB/LAVID).'
     ],
