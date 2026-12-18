@@ -111,6 +111,7 @@ function Home() {
             </figure>
             {about.map((t, i) => <p key={i} className={i === 0 ? 'lead' : ''}>{t}</p>)}
           </div>
+          <div className="story-side">
           <ol className="chapters">
             {journey.map((j, i) => (
               <li key={j.label} data-reveal>
@@ -122,15 +123,16 @@ function Home() {
               </li>
             ))}
           </ol>
-        </div>
-        <div className="facts" data-reveal>
-          <div>
-            <h3 className="label">Formação</h3>
-            <ul>{education.map((e) => <li key={e}>{e}</li>)}</ul>
+          <div className="facts" data-reveal>
+            <div>
+              <h3 className="label">Formação</h3>
+              <ul>{education.map((e) => <li key={e}>{e}</li>)}</ul>
+            </div>
+            <div>
+              <h3 className="label">Reconhecimentos</h3>
+              <ul>{recognitions.map((r) => <li key={r}>{r}</li>)}</ul>
+            </div>
           </div>
-          <div>
-            <h3 className="label">Reconhecimentos</h3>
-            <ul>{recognitions.map((r) => <li key={r}>{r}</li>)}</ul>
           </div>
         </div>
       </section>

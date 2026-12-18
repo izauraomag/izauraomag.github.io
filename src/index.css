@@ -82,7 +82,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .chap-num { font-size: 3rem; line-height: 1; color: var(--accent); }
 .chapters strong { font-size: 1.4rem; font-weight: 500; letter-spacing: -0.02em; }
 .chapters p { color: var(--muted); }
-.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: clamp(2rem, 5vw, 4rem); }
+.facts { display: grid; grid-template-columns: 1fr; gap: 2rem; margin-top: 2.5rem; }
 .facts h3 { margin-bottom: 0.8rem; }
 .facts li { padding: 0.7rem 0; border-top: 1px solid var(--soft); }
 
