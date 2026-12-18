@@ -241,10 +241,12 @@ export const experience = [
 ]
 
 export const skills: { group: string; items: string[] }[] = [
-  { group: 'Gestão de projetos', items: ['Ponta a ponta', 'Cronogramas', 'Escopo', 'Gestão de riscos', 'Priorização', 'Status reports'] },
+  { group: 'Gestão de projetos', items: ['Planejamento e entrega de projetos digitais', 'Cronogramas e escopo', 'Gestão de riscos', 'Priorização de demandas'] },
   { group: 'Liderança e stakeholders', items: ['Liderança de equipes', 'Gestão de stakeholders', 'Comunicação com clientes'] },
-  { group: 'Metodologias ágeis', items: ['Scrum', 'Lean', 'OKRs', 'Práticas híbridas', 'Sprints e backlog', 'A/B testing', 'Feature flags'] },
-  { group: 'Ferramentas', items: ['Jira', 'Linear', 'Confluence', 'Notion', 'Asana', 'Trello', 'ClickUp', 'Miro', 'GitHub', 'LaunchDarkly', 'PostHog', 'BigQuery', 'SQL', 'Tableau', 'Amplitude', 'Mixpanel', 'Google Analytics'] },
+  { group: 'Metodologias ágeis', items: ['Scrum', 'Lean', 'OKRs', 'Práticas híbridas', 'Sprints e backlog'] },
+  { group: 'Produto e dados', items: ['A/B testing', 'Feature flags', 'PostHog', 'BigQuery', 'SQL', 'Amplitude', 'Mixpanel', 'Google Analytics'] },
+  { group: 'Técnico', items: ['QA e testes', 'Ciência da Computação', 'Diálogo com times de desenvolvimento e dados'] },
+  { group: 'Ferramentas', items: ['Linear', 'Notion', 'Miro'] },
   { group: 'IA', items: ['Produtos digitais de IA', 'ChatGPT', 'Claude', 'Cursor', 'Gemini'] },
   { group: 'Idiomas', items: ['Português nativo', 'Inglês fluente'] },
 ]
