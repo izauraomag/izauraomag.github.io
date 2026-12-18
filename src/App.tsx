@@ -83,8 +83,8 @@ function Home() {
     <>
       <section className="hero">
         <div className="hero-meta">
-          <span>{profile.title}</span>
-          <span>{profile.location} → São Paulo</span>
+          <span>{profile.positioning}</span>
+          <span>{profile.location} · disponível para São Paulo</span>
         </div>
         <h1 className="giant-name">
           Izaura <em className="serif">Magalhães</em>
@@ -229,6 +229,11 @@ function ProjectPage() {
         <p className="case-tagline serif">{p.tagline}</p>
         <p className="case-cats">{cats(p.category).join(' · ')}</p>
       </div>
+      <dl className="case-facts">
+        {p.facts.map(([k, v]) => (
+          <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
+        ))}
+      </dl>
       {cover && <img className="case-cover" src={cover} alt={p.name} />}
       <div className="case-body">
         {blocks.map(([title, body], i) => (

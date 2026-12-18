@@ -4,6 +4,7 @@
 export const profile = {
   name: 'Izaura Magalhães',
   title: 'Project Manager',
+  positioning: 'Project Manager em produtos digitais e IA',
   headline:
     'Organizo pessoas, processos e tecnologia para entregar projetos digitais de ponta a ponta.',
   summary:
@@ -42,6 +43,7 @@ export interface Project {
   tagline: string
   category: string
   highlights: string[]
+  facts: [string, string][]
   tags: string[]
   images: string[]
   link?: { label: string; url: string }
@@ -57,6 +59,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: 'moises-ai',
+    facts: [['Papel', 'Project Coordinator'], ['Período', '04/2024 a 03/2025'], ['Escopo', 'Produto web, growth e suporte'], ['Destaque', '+50% de retorno à feature via anúncio']],
     category: 'Product & Project Management | AI | SaaS',
     highlights: ['Coordenação de squads.', 'CMS de comunicação in-app.', 'Padronização de tracking.', 'A/B testing e feature flags.'],
     images: [
@@ -90,6 +93,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'amparo-maria',
+    facts: [['Papel', 'Gerente de Projetos Sênior (freelance)'], ['Período', 'Desde 04/2025'], ['Escopo', 'App iOS e Android, do zero'], ['Destaque', '1º lugar em Melhor Projeto e Voto Popular']],
     category: 'Project Management | GovTech | IA | Impacto social',
     highlights: ['Construção do zero.', 'Gestão de equipe e stakeholders.', 'Planejamento de sprints e entregas.', 'Resultado: dois primeiros lugares em premiação.'],
     images: [
@@ -125,6 +129,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'rentai',
+    facts: [['Papel', 'Project Manager Specialist (freelance)'], ['Período', 'Desde 04/2026'], ['Escopo', '7 instituições, 7 WPs, 43 entregas'], ['Destaque', '1º Workshop de Resultados Parciais']],
     category: 'Project Management | HealthTech',
     highlights: ['Gestão de 7 instituições.', '7 Work Packages.', 'Monitoramento de 43 entregas.', 'Gestão de requisitos e dependências.'],
     images: [
@@ -156,6 +161,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'vlibras',
+    facts: [['Papel', 'Líder de Desenvolvimento'], ['Período', '01/2021 a 12/2021'], ['Escopo', 'Avatares, app, plugin e WikiLibras'], ['Destaque', 'Novo avatar infantil Guga']],
     category: 'Development Leadership | Acessibilidade | GovTech',
     highlights: ['Liderança de desenvolvimento por 1 ano.', 'Remodelação dos avatares Ícaro e Hozana.', 'Criação do avatar infantil Guga.', 'Criação do Libraskê, karaokê em Libras.'],
     images: ['/projects/vlibras/01.png', '/projects/vlibras/02.png', '/projects/vlibras/03.png'],
@@ -166,7 +172,7 @@ export const projects: Project[] = [
     context:
       'O VLibras é uma suíte gratuita e de código aberto que traduz conteúdos digitais (texto, áudio e vídeo) em português para a Língua Brasileira de Sinais (Libras), por meio de avatares. É fruto de uma parceria entre o Governo Federal (MGISP e MDHC) e a UFPB, por meio do LAVID.',
     objective: 'Tornar computadores, celulares e plataformas Web mais acessíveis para as pessoas surdas, oferecendo conteúdo em Libras, a sua língua natural de comunicação.',
-    role: 'Líder da Equipe de Desenvolvimento no LAVID/UFPB (01/2021 a 12/2021). Gestão da equipe e alinhamento de prioridades com stakeholders públicos.',
+    role: 'Líder da Equipe de Desenvolvimento no LAVID/UFPB (01/2021 a 12/2021). Eu geri a equipe, defini e alinhei prioridades com stakeholders públicos e conduzi as entregas de avatares, app, plugin e Libraskê.',
     challenges: [
       'Remodelação dos avatares, uma etapa tecnicamente difícil.',
       'Rodar uma aplicação Unity no app: sem time para duas aplicações nativas, foi preciso uma única aplicação para iOS e Android.',
@@ -183,7 +189,7 @@ export const projects: Project[] = [
       'Novo avatar infantil (Guga) e avatares remodelados entregues.',
       'App refatorado e relançado; o Libraskê foi desenvolvido, mas ainda não havia sido lançado quando ela deixou o projeto.',
       'Ampliação da gama de avatares disponíveis no VLibras.',
-      'O VLibras segue sendo reconhecido: vencedor do Zero Project 2024, prêmio internacional de acessibilidade (fonte: UFPB/LAVID).'
+      'Reconhecimento ao projeto (não individual): vencedor do Zero Project 2024, prêmio internacional de acessibilidade (fonte: UFPB/LAVID).'
     ],
   },
 ]

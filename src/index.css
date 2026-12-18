@@ -163,3 +163,8 @@ h1, h2, h3, h4, p { margin: 0; }
 .tdetail { justify-self: end; }
 @media (max-width: 800px) { .tdetail { justify-self: start; } }
 .case-link { display: inline-block; margin-top: 2.5rem; }
+
+.case-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
+.case-facts dt { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 0.35rem; }
+.case-facts dd { margin: 0; font-size: 1rem; line-height: 1.3; }
+@media (max-width: 800px) { .case-facts { grid-template-columns: 1fr 1fr; gap: 1.2rem; } }
