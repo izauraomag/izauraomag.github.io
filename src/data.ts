@@ -21,9 +21,9 @@ export const about = [
 ]
 
 export const journey = [
-  { label: 'QA', text: 'Qualidade, testes e visão de risco.' },
-  { label: 'Liderança de times', text: 'Coordenação de squads e equipes de desenvolvimento.' },
   { label: 'Gestão de projetos', text: 'Planejamento, stakeholders e entregas ponta a ponta.' },
+  { label: 'QA', text: 'Qualidade, testes e visão de risco.' },
+  { label: 'Desenvolvimento e dados', text: 'Formação em Ciência da Computação e visão técnica para dialogar com times de desenvolvimento e dados.' },
 ]
 
 export const education = [
@@ -55,6 +55,38 @@ export interface Project {
 const ph = (t: string) => `[PREENCHER: ${t}]`
 
 export const projects: Project[] = [
+  {
+    slug: 'moises-ai',
+    category: 'Product & Project Management | AI | SaaS',
+    highlights: ['Coordenação de squads.', 'CMS de comunicação in-app.', 'Padronização de tracking.', 'A/B testing e feature flags.'],
+    images: [
+      '/projects/moises-ai/01.png',
+      '/projects/moises-ai/02.png',
+      '/projects/moises-ai/03.png',
+      '/projects/moises-ai/04.png',
+    ],
+    name: 'Moises.ai',
+    tagline: 'Gestão de projetos em uma plataforma de música com IA.',
+    tags: ['IA', 'SaaS', 'Squads', 'Dados'],
+    context:
+      'Music.ai (aplicativo Moises): empresa multinacional de tecnologia, com aplicativo de mais de 70 milhões de usuários.',
+    objective: ph('objetivo das iniciativas que você coordenou'),
+    role: 'Project Coordinator na Music.ai (04/2024 a 03/2025), após atuar como Engenheira de QA Sênior (07/2022 a 04/2024). Integrante do time de produto, atuando principalmente com o time web: ponte entre backend e mobile, participação em ações com design, recebimento e entrega de demandas de growth e acompanhamento do time de customer support para transformar reclamações em melhorias.',
+    challenges: [
+      'Alinhar prioridades entre múltiplas áreas e OKRs.',
+      'Trabalhar com times e stakeholders internacionais em português e inglês.',
+    ],
+    execution: [
+      'Planejamento de prioridades, cerimônias ágeis e remoção de bloqueios.',
+      'Criação, para o time de CS, de uma estrutura em que um bot envia ao Slack os trending topics do Zendesk, para o time de produto acompanhar o que os usuários reportam.',
+      'Acompanhamento de entregas e releases no Jira e no Linear, com controle de rollout por feature flags.',
+      'Padronização de event tracking com PostHog e BigQuery e implementação de A/B testing para apoiar decisões baseadas em dados.',
+    ],
+    results: [
+      'Entrega de CMS para anúncios e comunicados no aplicativo, reduzindo a dependência contínua de engenharia.',
+      'Apple App Store Award: iPad App do Ano 2024 (Music.ai).',
+    ],
+  },
   {
     slug: 'amparo-maria',
     category: 'Project Management | GovTech | IA | Impacto social',
@@ -91,38 +123,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'moises-ai',
-    category: 'Product & Project Management | AI | SaaS',
-    highlights: ['Coordenação de squads.', 'CMS de comunicação in-app.', 'Padronização de tracking.', 'A/B testing e feature flags.'],
-    images: [
-      '/projects/moises-ai/01.png',
-      '/projects/moises-ai/02.png',
-      '/projects/moises-ai/03.png',
-      '/projects/moises-ai/04.png',
-    ],
-    name: 'Moises.ai',
-    tagline: 'Gestão de projetos em uma plataforma de música com IA.',
-    tags: ['IA', 'SaaS', 'Squads', 'Dados'],
-    context:
-      'Music.ai (aplicativo Moises): empresa multinacional de tecnologia, com aplicativo de mais de 70 milhões de usuários.',
-    objective: ph('objetivo das iniciativas que você coordenou'),
-    role: 'Project Coordinator na Music.ai (04/2024 a 03/2025), após atuar como Engenheira de QA Sênior (07/2022 a 04/2024). Integrante do time de produto, atuando principalmente com o time web: ponte entre backend e mobile, participação em ações com design, recebimento e entrega de demandas de growth e acompanhamento do time de customer support para transformar reclamações em melhorias.',
-    challenges: [
-      'Alinhar prioridades entre múltiplas áreas e OKRs.',
-      'Trabalhar com times e stakeholders internacionais em português e inglês.',
-    ],
-    execution: [
-      'Planejamento de prioridades, cerimônias ágeis e remoção de bloqueios.',
-      'Criação, para o time de CS, de uma estrutura em que um bot envia ao Slack os trending topics do Zendesk, para o time de produto acompanhar o que os usuários reportam.',
-      'Acompanhamento de entregas e releases no Jira e no Linear, com controle de rollout por feature flags.',
-      'Padronização de event tracking com PostHog e BigQuery e implementação de A/B testing para apoiar decisões baseadas em dados.',
-    ],
-    results: [
-      'Entrega de CMS para anúncios e comunicados no aplicativo, reduzindo a dependência contínua de engenharia.',
-      'Apple App Store Award: iPad App do Ano 2024 (Music.ai).',
-    ],
-  },
-  {
     slug: 'rentai',
     category: 'Project Management | HealthTech',
     highlights: ['Gestão de 7 instituições.', '7 Work Packages.', 'Monitoramento de 43 entregas.', 'Gestão de requisitos e dependências.'],
@@ -152,28 +152,6 @@ export const projects: Project[] = [
       'Acompanhamento de 7 Work Packages e monitoramento de 43 entregas previstas.',
       ph('resultados concretos já alcançados, se houver'),
     ],
-  },
-  {
-    slug: 'sistema-de-matriculas',
-    category: 'Digital Transformation | GovTech',
-    highlights: ['Gestão de projeto com governo.', 'Integração entre equipes e sistemas.', 'Implantação de sistema digital.'],
-    images: [], // ex.: ['/projects/sistema-de-matriculas/01.png'], arquivos em public/projects/sistema-de-matriculas/
-    name: 'Sistema de Matrícula Escolar',
-    tagline: 'Projeto de tecnologia para gestão de matrículas escolares.',
-    tags: ['Educação', 'Governo', 'Sistema web'],
-    context:
-      'Sistema digital de matrícula escolar para o Governo da Paraíba, desenvolvido no LAVID/UFPB, laboratório de tecnologia com projetos para o setor público e a iniciativa privada.',
-    objective: ph('objetivo do projeto'),
-    role: 'Product Manager no LAVID/UFPB (02/2021 a 07/2024). Coordenação do projeto da ideação e levantamento de requisitos até a implantação e a transferência de conhecimento.',
-    challenges: [
-      'Alinhar equipes técnicas, empresas parceiras e stakeholders governamentais.',
-      ph('outros desafios'),
-    ],
-    execution: [
-      'Levantamento de requisitos, planejamento e validação de entregas.',
-      'Implantação e transferência de conhecimento.',
-    ],
-    results: ['Sistema entregue no prazo e conforme a especificação.'],
   },
 ]
 
