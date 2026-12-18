@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { BrowserRouter, Link, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom'
-import { about, experience, journey, profile, projects, skills } from './data'
+import { about, education, experience, recognitions, journey, profile, projects, skills } from './data'
 
 function ScrollManager() {
   const { pathname, hash } = useLocation()
@@ -80,6 +80,10 @@ function Home() {
               <li key={j.label}><strong>{j.label}</strong><span>{j.text}</span></li>
             ))}
           </ol>
+        </div>
+        <div className="grid" style={{ marginTop: '2rem' }}>
+          <div className="card"><h3>Formação</h3><ul>{education.map((e) => <li key={e}>{e}</li>)}</ul></div>
+          <div className="card"><h3>Reconhecimentos</h3><ul>{recognitions.map((r) => <li key={r}>{r}</li>)}</ul></div>
         </div>
       </section>
 
