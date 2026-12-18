@@ -74,7 +74,9 @@ export const projects: Project[] = [
     role: 'Gerente de Projetos Sênior (freelance), desde 04/2025. Gestão da entrega e organização do trabalho de uma equipe técnica multidisciplinar no desenvolvimento do aplicativo iOS e Android, desde a concepção.',
     challenges: [
       'Alinhar requisitos e feedbacks entre usuárias, equipe técnica e a Secretaria.',
-      ph('outros desafios'),
+      'Trabalhar um tema extremamente sensível: o produto lida com segurança e com vidas, e não há margem para falhas em situações de emergência.',
+      'Exigência de análise, estudo e testes muito criteriosos antes de cada entrega, com validação contínua junto à Secretaria e às usuárias.',
+      'Equilibrar prazo e qualidade, garantindo que cada decisão de produto fosse bem fundamentada.',
     ],
     execution: [
       'Planejamento de sprints, distribuição de tarefas e acompanhamento de prazos e progresso.',
