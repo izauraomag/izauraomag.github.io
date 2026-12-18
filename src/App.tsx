@@ -14,32 +14,66 @@ function ScrollManager() {
   return null
 }
 
+function RevealManager() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    const els = document.querySelectorAll('[data-reveal]')
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('in')
+            io.unobserve(e.target)
+          }
+        }),
+      { threshold: 0.12 },
+    )
+    els.forEach((el) => io.observe(el))
+    return () => io.disconnect()
+  }, [pathname])
+  return null
+}
+
+const pad = (n: number) => String(n).padStart(2, '0')
+const cats = (c: string) => c.split('|').map((s) => s.trim())
+
 function Header() {
   const links = [
     ['Sobre', '/#sobre'],
     ['Projetos', '/#projetos'],
     ['Experiência', '/#experiencia'],
-    ['Competências', '/#competencias'],
     ['Contato', '/#contato'],
   ]
   return (
     <header className="header">
-      <div className="container header-inner">
-        <Link to="/" className="brand">{profile.name}</Link>
-        <nav className="nav" aria-label="Principal">
-          {links.map(([label, to]) => (
-            <Link key={to} to={to}>{label}</Link>
-          ))}
-        </nav>
-      </div>
+      <Link to="/" className="brand">{profile.name}</Link>
+      <nav className="nav" aria-label="Principal">
+        {links.map(([label, to]) => (
+          <Link key={to} to={to}>{label}</Link>
+        ))}
+      </nav>
     </header>
   )
 }
 
 function Footer() {
   return (
-    <footer className="footer">
-      <div className="container">© {new Date().getFullYear()} {profile.name}</div>
+    <footer className="footer" id="contato">
+      <div className="footer-top">
+        <p className="serif big-note">
+          {profile.relocation}. <em>Vamos conversar?</em>
+        </p>
+        <ul className="contact-list">
+          <li><span>E-mail</span><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+          <li><span>LinkedIn</span><a href={profile.linkedin} target="_blank" rel="noreferrer">linkedin.com/in/izauramag</a></li>
+          <li><span>Localização</span>{profile.location}</li>
+        </ul>
+      </div>
+      <div className="giant" aria-hidden="true">Izaura Magalhães</div>
+      <div className="footer-bottom">
+        <span>© {new Date().getFullYear()} {profile.name}</span>
+        <span>{profile.title}</span>
+      </div>
     </footer>
   )
 }
@@ -47,86 +81,117 @@ function Footer() {
 function Home() {
   return (
     <>
-      <section className="hero container">
-        <p className="eyebrow">{profile.title}</p>
-        <h1>{profile.headline}</h1>
-        <p className="lead">{profile.summary}</p>
-        <div className="actions">
-          <a className="btn primary" href="#contato">Entrar em contato</a>
-          <a className="btn" href="#projetos">Ver projetos</a>
+      <section className="hero">
+        <div className="hero-meta">
+          <span>{profile.title}</span>
+          <span>{profile.location} → São Paulo</span>
+        </div>
+        <h1 className="giant-name">
+          Izaura <em className="serif">Magalhães</em>
+        </h1>
+        <div className="hero-bottom">
+          <p className="hero-statement">{profile.headline}</p>
+          <p className="hero-summary">{profile.summary}</p>
+          <div className="hero-actions">
+            <a className="link-red serif" href="#contato">Entrar em contato</a>
+            <a className="link-line" href="#projetos">Ver projetos ↓</a>
+          </div>
         </div>
       </section>
 
-      <section id="projetos" className="container section">
-        <h2>Projetos em destaque</h2>
-        <div className="grid">
+      <section id="sobre" className="block">
+        <div className="block-head" data-reveal>
+          <h2>Sobre <em className="serif">mim</em></h2>
+          <span className="index">/01</span>
+        </div>
+        <div className="story">
+          <div className="story-text" data-reveal>
+            {about.map((t, i) => <p key={i} className={i === 0 ? 'lead' : ''}>{t}</p>)}
+          </div>
+          <ol className="chapters">
+            {journey.map((j, i) => (
+              <li key={j.label} data-reveal>
+                <span className="chap-num serif">{pad(i + 1)}</span>
+                <div>
+                  <strong>{j.label}</strong>
+                  <p>{j.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className="facts" data-reveal>
+          <div>
+            <h3 className="label">Formação</h3>
+            <ul>{education.map((e) => <li key={e}>{e}</li>)}</ul>
+          </div>
+          <div>
+            <h3 className="label">Reconhecimentos</h3>
+            <ul>{recognitions.map((r) => <li key={r}>{r}</li>)}</ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="projetos" className="block">
+        <div className="block-head" data-reveal>
+          <h2>Projetos em <em className="serif">destaque</em></h2>
+          <span className="index">/{pad(projects.length)}</span>
+        </div>
+        <div className="project-grid">
           {projects.map((p, i) => (
-            <Link key={p.slug} to={`/projetos/${p.slug}`} className="card project-card">
-              {p.images[0] && <img className="cover" src={p.images[0]} alt={p.name} />}
-              <span className="num">{String(i + 1).padStart(2, '0')}</span>
-              <h3>{p.name}</h3>
-              <p className="category">{p.category}</p>
-              <ul className="highlights">{p.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
-              <span className="more">Ver estudo de caso →</span>
+            <Link key={p.slug} to={`/projetos/${p.slug}`} className="pcard" data-reveal>
+              <div className="pcard-img">
+                {p.images[0] && <img src={p.images[0]} alt={p.name} loading="lazy" />}
+                <span className="pcard-num">{pad(i + 1)}</span>
+              </div>
+              <div className="pcard-title">
+                <h3>{p.name}</h3>
+                <span className="arrow">↗</span>
+              </div>
+              <p className="pcard-cats serif">{cats(p.category).join(', ')}</p>
+              <ul className="pcard-points">{p.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
             </Link>
           ))}
         </div>
       </section>
 
-      <section id="sobre" className="container section">
-        <h2>Sobre mim</h2>
-        <div className="about">
-          <div>{about.map((t, i) => <p key={i}>{t}</p>)}</div>
-          <ol className="journey">
-            {journey.map((j) => (
-              <li key={j.label}><strong>{j.label}</strong><span>{j.text}</span></li>
-            ))}
-          </ol>
+      <section id="experiencia" className="block">
+        <div className="block-head" data-reveal>
+          <h2>Experiência <em className="serif">profissional</em></h2>
+          <span className="index">/{pad(experience.length)}</span>
         </div>
-        <div className="grid" style={{ marginTop: '2rem' }}>
-          <div className="card"><h3>Formação</h3><ul>{education.map((e) => <li key={e}>{e}</li>)}</ul></div>
-          <div className="card"><h3>Reconhecimentos</h3><ul>{recognitions.map((r) => <li key={r}>{r}</li>)}</ul></div>
-        </div>
-      </section>
-
-      <section id="experiencia" className="container section">
-        <h2>Experiência profissional</h2>
         <ol className="timeline">
           {experience.map((e, i) => (
-            <li key={i}>
-              <div className="period">{e.period}</div>
-              <h3>{e.role} · {e.company}</h3>
-              {e.project && <p className="muted">Projeto: {e.project}</p>}
-              <h4>Responsabilidades</h4>
-              <ul>{e.responsibilities.map((r) => <li key={r}>{r}</li>)}</ul>
-              <h4>Resultados</h4>
-              <ul>{e.results.map((r) => <li key={r}>{r}</li>)}</ul>
+            <li key={i} className="trow" data-reveal>
+              <div className="tperiod serif">{e.period}</div>
+              <div className="tmain">
+                <h3>{e.role}</h3>
+                <p className="tcompany">{e.company}{e.project ? ` · ${e.project}` : ''}</p>
+              </div>
+              <div className="tdetail">
+                <h4 className="label">Responsabilidades</h4>
+                <ul>{e.responsibilities.map((r) => <li key={r}>{r}</li>)}</ul>
+                <h4 className="label">Resultados</h4>
+                <ul>{e.results.map((r) => <li key={r}>{r}</li>)}</ul>
+              </div>
             </li>
           ))}
         </ol>
       </section>
 
-      <section id="competencias" className="container section">
-        <h2>Competências</h2>
-        <div className="grid">
+      <section id="competencias" className="block">
+        <div className="block-head" data-reveal>
+          <h2>Compe<em className="serif">tências</em></h2>
+          <span className="index">/{pad(skills.length)}</span>
+        </div>
+        <div className="skills" data-reveal>
           {skills.map((s) => (
-            <div key={s.group} className="card">
-              <h3>{s.group}</h3>
-              <div className="tags">{s.items.map((i) => <span key={i}>{i}</span>)}</div>
-            </div>
+            <p key={s.group} className="skill-group">
+              <span className="skill-name">{s.group}<sup>{s.items.length}</sup></span>
+              <span className="skill-items serif">{s.items.join(', ')}</span>
+            </p>
           ))}
         </div>
-      </section>
-
-      <section id="contato" className="container section contact">
-        <h2>Contato</h2>
-        <p className="lead">{profile.relocation}.</p>
-        <ul className="contact-list">
-          <li><strong>E-mail:</strong> <a href={`mailto:${profile.email}`}>{profile.email}</a></li>
-          <li><strong>LinkedIn:</strong> <a href={profile.linkedin} target="_blank" rel="noreferrer">{profile.linkedin}</a></li>
-          <li><strong>Localização:</strong> {profile.location}</li>
-        </ul>
-        <a className="btn primary" href={`mailto:${profile.email}`}>Enviar e-mail</a>
       </section>
     </>
   )
@@ -146,22 +211,36 @@ function ProjectPage() {
     ['Execução', p.execution],
     ['Resultados', p.results],
   ]
+  const [cover, ...rest] = p.images
   return (
-    <article className="container section case">
-      <Link to="/#projetos" className="muted">← Todos os projetos</Link>
-      <h1>{p.name}</h1>
-      <p className="lead">{p.tagline}</p>
-      <p className="category">{p.category}</p>
-      {p.images.length > 0 && (
-        <div className="gallery">{p.images.map((src) => <img key={src} src={src} alt={p.name} loading="lazy" />)}</div>
+    <article className="case">
+      <Link to="/#projetos" className="back">← Todos os projetos</Link>
+      <div className="case-head">
+        <span className="index">/{pad(index + 1)}</span>
+        <h1>{p.name}</h1>
+        <p className="case-tagline serif">{p.tagline}</p>
+        <p className="case-cats">{cats(p.category).join(' · ')}</p>
+      </div>
+      {cover && <img className="case-cover" src={cover} alt={p.name} />}
+      <div className="case-body">
+        {blocks.map(([title, body], i) => (
+          <section key={title} className="case-block" data-reveal>
+            <h2 className="label"><span className="serif">{pad(i + 1)}</span> {title}</h2>
+            <div>
+              {Array.isArray(body) ? <ul>{body.map((b) => <li key={b}>{b}</li>)}</ul> : <p>{body}</p>}
+            </div>
+          </section>
+        ))}
+      </div>
+      {rest.length > 0 && (
+        <div className="case-gallery">
+          {rest.map((src) => <img key={src} src={src} alt={p.name} loading="lazy" data-reveal />)}
+        </div>
       )}
-      {blocks.map(([title, body]) => (
-        <section key={title}>
-          <h2>{title}</h2>
-          {Array.isArray(body) ? <ul>{body.map((b) => <li key={b}>{b}</li>)}</ul> : <p>{body}</p>}
-        </section>
-      ))}
-      <Link to={`/projetos/${next.slug}`} className="btn">Próximo: {next.name} →</Link>
+      <Link to={`/projetos/${next.slug}`} className="next">
+        <span className="label">Próximo projeto</span>
+        <span className="next-name">{next.name} <span className="arrow">↗</span></span>
+      </Link>
     </article>
   )
 }
@@ -170,6 +249,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollManager />
+      <RevealManager />
       <Header />
       <main>
         <Routes>
