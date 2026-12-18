@@ -157,7 +157,7 @@ export const projects: Project[] = [
   {
     slug: 'vlibras',
     category: 'Development Leadership | Acessibilidade | GovTech',
-    highlights: ['Liderança de desenvolvimento por 1 ano.', 'Remodelação dos avatares Ícaro e Osana.', 'Criação do avatar infantil Gustavo.', 'Criação do Libraskê, karaokê em Libras.'],
+    highlights: ['Liderança de desenvolvimento por 1 ano.', 'Remodelação dos avatares Ícaro e Hozana.', 'Criação do avatar infantil Guga.', 'Criação do Libraskê, karaokê em Libras.'],
     images: ['/projects/vlibras/01.png', '/projects/vlibras/02.png', '/projects/vlibras/03.png'],
     link: { label: 'Conheça o VLibras no site do Governo Federal', url: 'https://www.gov.br/governodigital/pt-br/acessibilidade-e-usuario/vlibras' },
     name: 'VLibras',
@@ -171,15 +171,15 @@ export const projects: Project[] = [
       ph('principais desafios do projeto'),
     ],
     execution: [
-      'Remodelação dos avatares Ícaro e Osana.',
-      'Criação do novo avatar Gustavo, personagem infantil.',
+      'Remodelação dos avatares Ícaro e Hozana.',
+      'Criação do novo avatar Guga, personagem infantil.',
       'Manutenção do plugin.',
       'Refatoração do aplicativo, com redesign e relançamento para Android e iOS.',
       'Trabalho no WikiLibras.',
       'Criação do Libraskê, proposta de jogo de karaokê em Libras, com validação com usuários.',
     ],
     results: [
-      'Novo avatar infantil (Gustavo) e avatares remodelados entregues.',
+      'Novo avatar infantil (Guga) e avatares remodelados entregues.',
       'App refatorado e relançado; Libraskê desenvolvido e entregue.',
       ph('métricas de impacto e alcance, se houver'),
     ],
