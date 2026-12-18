@@ -106,6 +106,9 @@ function Home() {
         </div>
         <div className="story">
           <div className="story-text" data-reveal>
+            <figure className="portrait">
+              <img src="/izaura-bw.jpg" alt="Izaura Magalhães" />
+            </figure>
             {about.map((t, i) => <p key={i} className={i === 0 ? 'lead' : ''}>{t}</p>)}
           </div>
           <ol className="chapters">
