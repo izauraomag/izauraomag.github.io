@@ -191,13 +191,12 @@ function Home() {
       <section id="competencias" className="block">
         <div className="block-head" data-reveal>
           <h2>Compe<em className="serif">tências</em></h2>
-          <span className="index">/{pad(skills.length)}</span>
         </div>
         <div className="skills" data-reveal>
           {skills.map((s) => (
             <p key={s.group} className="skill-group">
               <span className="skill-name">{s.group}<sup>{s.items.length}</sup></span>
-              <span className="skill-items serif">{s.items.join(', ')}</span>
+              <span className="skill-items">{s.items.join(' / ')}</span>
             </p>
           ))}
         </div>
