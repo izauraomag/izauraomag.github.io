@@ -69,7 +69,7 @@ h1, h2, h3, h4, p { margin: 0; }
 /* Blocks */
 .block { padding: clamp(3rem, 7vw, 6rem) var(--pad) 0; }
 .block-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--line); padding-bottom: 1rem; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
-.block-head h2 { font-size: clamp(2.4rem, 6vw, 5.5rem); font-weight: 500; letter-spacing: -0.04em; line-height: 1; }
+.block-head h2 { font-size: clamp(1.8rem, 3.6vw, 3rem); font-weight: 500; letter-spacing: -0.04em; line-height: 1; }
 
 /* About */
 .story { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(2rem, 6vw, 6rem); }
@@ -116,7 +116,6 @@ h1, h2, h3, h4, p { margin: 0; }
 .skill-name { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
 .skill-name sup { font-size: 0.7rem; margin-left: 0.25rem; color: var(--accent); }
 .skill-items { font-size: 1rem; line-height: 1.45; }
-#competencias .block-head h2 { font-size: clamp(1.8rem, 3.6vw, 3rem); }
 
 /* Footer */
 .footer { margin-top: clamp(4rem, 9vw, 8rem); background: var(--ink); color: var(--bg); padding: clamp(2.5rem, 6vw, 5rem) var(--pad) 1.2rem; overflow: hidden; }
