@@ -164,22 +164,26 @@ function Home() {
           <span className="index">/{pad(experience.length)}</span>
         </div>
         <ol className="timeline">
-          {experience.map((e, i) => (
-            <li key={i} className="trow" data-reveal>
-              <div className="tperiod serif">{e.period}</div>
-              <div className="tmain">
-                <h3>{e.role}</h3>
-                <p className="tcompany">{e.company}{e.project ? ` · ${e.project}` : ''}</p>
-              </div>
-              <div className="tdetail">
-                <h4 className="label">Responsabilidades</h4>
-                <ul>{e.responsibilities.map((r) => <li key={r}>{r}</li>)}</ul>
-                <h4 className="label">Resultados</h4>
-                <ul>{e.results.map((r) => <li key={r}>{r}</li>)}</ul>
-              </div>
-            </li>
-          ))}
+          {experience.map((e, i) => {
+            const proj = projects.find((p) => p.name === e.project)
+            return (
+              <li key={i} className="trow" data-reveal>
+                <div className="tperiod serif">{e.period}</div>
+                <div className="tmain">
+                  <h3>{e.role}</h3>
+                  <p className="tcompany">{e.company}</p>
+                </div>
+                <div className="tdetail">
+                  {proj && <Link className="link-line" to={`/projetos/${proj.slug}`}>Ver case: {proj.name} →</Link>}
+                </div>
+              </li>
+            )
+          })}
         </ol>
+        <div className="exp-links" data-reveal>
+          <a className="link-line" href={profile.linkedin} target="_blank" rel="noreferrer">Ver LinkedIn ↗</a>
+          <a className="link-line" href="/CV_Izaura_Magalhaes.pdf" target="_blank" rel="noreferrer">Baixar currículo (PDF) ↓</a>
+        </div>
       </section>
 
       <section id="competencias" className="block">
