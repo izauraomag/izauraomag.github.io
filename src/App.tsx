@@ -60,11 +60,13 @@ function Home() {
       <section id="projetos" className="container section">
         <h2>Projetos em destaque</h2>
         <div className="grid">
-          {projects.map((p) => (
+          {projects.map((p, i) => (
             <Link key={p.slug} to={`/projetos/${p.slug}`} className="card project-card">
+              {p.images[0] && <img className="cover" src={p.images[0]} alt={p.name} />}
+              <span className="num">{String(i + 1).padStart(2, '0')}</span>
               <h3>{p.name}</h3>
-              <p>{p.tagline}</p>
-              <div className="tags">{p.tags.map((t) => <span key={t}>{t}</span>)}</div>
+              <p className="category">{p.category}</p>
+              <ul className="highlights">{p.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
               <span className="more">Ver estudo de caso →</span>
             </Link>
           ))}
@@ -149,7 +151,10 @@ function ProjectPage() {
       <Link to="/#projetos" className="muted">← Todos os projetos</Link>
       <h1>{p.name}</h1>
       <p className="lead">{p.tagline}</p>
-      <div className="tags">{p.tags.map((t) => <span key={t}>{t}</span>)}</div>
+      <p className="category">{p.category}</p>
+      {p.images.length > 0 && (
+        <div className="gallery">{p.images.map((src) => <img key={src} src={src} alt={p.name} loading="lazy" />)}</div>
+      )}
       {blocks.map(([title, body]) => (
         <section key={title}>
           <h2>{title}</h2>

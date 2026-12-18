@@ -40,7 +40,10 @@ export interface Project {
   slug: string
   name: string
   tagline: string
+  category: string
+  highlights: string[]
   tags: string[]
+  images: string[]
   context: string
   objective: string
   role: string
@@ -54,6 +57,9 @@ const ph = (t: string) => `[PREENCHER: ${t}]`
 export const projects: Project[] = [
   {
     slug: 'amparo-maria',
+    category: 'Project Management | GovTech | IA | Impacto social',
+    highlights: ['Construção do zero.', 'Gestão de equipe e stakeholders.', 'Planejamento de sprints e entregas.', 'Resultado: dois primeiros lugares em premiação.'],
+    images: [], // ex.: ['/projects/amparo-maria/01.png'], arquivos em public/projects/amparo-maria/
     name: 'Amparo Maria',
     tagline: 'Aplicativo de segurança e proteção para mulheres.',
     tags: ['Produto digital', 'iOS e Android', 'Setor público', 'Premiado'],
@@ -77,6 +83,9 @@ export const projects: Project[] = [
   },
   {
     slug: 'moises-ai',
+    category: 'Product & Project Management | AI | SaaS',
+    highlights: ['Coordenação de squads.', 'CMS de comunicação in-app.', 'Padronização de tracking.', 'A/B testing e feature flags.'],
+    images: [], // ex.: ['/projects/moises-ai/01.png'], arquivos em public/projects/moises-ai/
     name: 'Moises.ai',
     tagline: 'Gestão de projetos em uma plataforma de música com IA.',
     tags: ['IA', 'SaaS', 'Squads', 'Dados'],
@@ -100,6 +109,9 @@ export const projects: Project[] = [
   },
   {
     slug: 'rentai',
+    category: 'Project Management | HealthTech',
+    highlights: ['Gestão de 7 instituições.', '7 Work Packages.', 'Monitoramento de 43 entregas.', 'Gestão de requisitos e dependências.'],
+    images: [], // ex.: ['/projects/rentai/01.png'], arquivos em public/projects/rentai/
     name: 'ReNTAI',
     tagline: 'Coordenação de um projeto nacional de saúde digital com múltiplas instituições.',
     tags: ['Saúde digital', 'Sete instituições', 'Coordenação'],
@@ -123,7 +135,10 @@ export const projects: Project[] = [
   },
   {
     slug: 'sistema-de-matriculas',
-    name: 'Sistema de Matrículas',
+    category: 'Digital Transformation | GovTech',
+    highlights: ['Gestão de projeto com governo.', 'Integração entre equipes e sistemas.', 'Implantação de sistema digital.'],
+    images: [], // ex.: ['/projects/sistema-de-matriculas/01.png'], arquivos em public/projects/sistema-de-matriculas/
+    name: 'Sistema de Matrícula Escolar',
     tagline: 'Projeto de tecnologia para gestão de matrículas escolares.',
     tags: ['Educação', 'Governo', 'Sistema web'],
     context:
