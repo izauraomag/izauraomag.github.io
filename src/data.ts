@@ -153,6 +153,35 @@ export const projects: Project[] = [
       ph('resultados concretos já alcançados, se houver'),
     ],
   },
+  {
+    slug: 'vlibras',
+    category: 'Development Leadership | Acessibilidade | GovTech',
+    highlights: ['Liderança de desenvolvimento por 1 ano.', 'Remodelação dos avatares Ícaro e Osana.', 'Criação do avatar infantil Gustavo.', 'Criação do Libraskê, karaokê em Libras.'],
+    images: ['/projects/vlibras/01.png'],
+    name: 'VLibras',
+    tagline: 'Acessibilidade em Libras: renovação dos avatares, do app e do ecossistema do VLibras.',
+    tags: ['Acessibilidade', 'Libras', 'Liderança de desenvolvimento'],
+    context:
+      'O VLibras, desenvolvido no LAVID/UFPB, é uma ferramenta de acessibilidade que traduz conteúdo em português para a Língua Brasileira de Sinais (Libras) por meio de avatares 3D.',
+    objective: ph('objetivo do projeto no período'),
+    role: 'Líder da Equipe de Desenvolvimento no LAVID/UFPB (01/2021 a 12/2021). Gestão da equipe e alinhamento de prioridades com stakeholders públicos.',
+    challenges: [
+      ph('principais desafios do projeto'),
+    ],
+    execution: [
+      'Remodelação dos avatares Ícaro e Osana.',
+      'Criação do novo avatar Gustavo, personagem infantil.',
+      'Manutenção do plugin.',
+      'Refatoração do aplicativo, com redesign e relançamento para Android e iOS.',
+      'Trabalho no WikiLibras.',
+      'Criação do Libraskê, proposta de jogo de karaokê em Libras, com validação com usuários.',
+    ],
+    results: [
+      'Novo avatar infantil (Gustavo) e avatares remodelados entregues.',
+      'App refatorado e relançado; Libraskê desenvolvido e entregue.',
+      ph('métricas de impacto e alcance, se houver'),
+    ],
+  },
 ]
 
 export const experience = [
@@ -221,7 +250,7 @@ export const experience = [
     company: 'VLibras, LAVID/UFPB',
     role: 'Líder da Equipe de Desenvolvimento',
     period: '01/2021 – 12/2021',
-    project: 'VLibras e Libraskê',
+    project: 'VLibras',
     responsibilities: [
       'Gestão da equipe e alinhamento de prioridades com stakeholders públicos.',
       'Redesign e relançamento do app VLibras para Android e iOS.',
