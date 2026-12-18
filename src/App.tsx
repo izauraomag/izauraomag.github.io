@@ -240,6 +240,9 @@ function ProjectPage() {
           </section>
         ))}
       </div>
+      {p.link && (
+        <a className="link-line case-link" href={p.link.url} target="_blank" rel="noreferrer">{p.link.label} ↗</a>
+      )}
       {rest.length > 0 && (
         <div className="case-gallery">
           {rest.map((src) => <img key={src} src={src} alt={p.name} loading="lazy" data-reveal />)}

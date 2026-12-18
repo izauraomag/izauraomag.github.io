@@ -44,6 +44,7 @@ export interface Project {
   highlights: string[]
   tags: string[]
   images: string[]
+  link?: { label: string; url: string }
   context: string
   objective: string
   role: string
@@ -157,13 +158,14 @@ export const projects: Project[] = [
     slug: 'vlibras',
     category: 'Development Leadership | Acessibilidade | GovTech',
     highlights: ['Liderança de desenvolvimento por 1 ano.', 'Remodelação dos avatares Ícaro e Osana.', 'Criação do avatar infantil Gustavo.', 'Criação do Libraskê, karaokê em Libras.'],
-    images: ['/projects/vlibras/01.png'],
+    images: ['/projects/vlibras/01.png', '/projects/vlibras/02.png', '/projects/vlibras/03.png'],
+    link: { label: 'Conheça o VLibras no site do Governo Federal', url: 'https://www.gov.br/governodigital/pt-br/acessibilidade-e-usuario/vlibras' },
     name: 'VLibras',
     tagline: 'Acessibilidade em Libras: renovação dos avatares, do app e do ecossistema do VLibras.',
     tags: ['Acessibilidade', 'Libras', 'Liderança de desenvolvimento'],
     context:
-      'O VLibras, desenvolvido no LAVID/UFPB, é uma ferramenta de acessibilidade que traduz conteúdo em português para a Língua Brasileira de Sinais (Libras) por meio de avatares 3D.',
-    objective: ph('objetivo do projeto no período'),
+      'O VLibras é uma suíte gratuita e de código aberto que traduz conteúdos digitais (texto, áudio e vídeo) em português para a Língua Brasileira de Sinais (Libras), por meio de avatares. É fruto de uma parceria entre o Governo Federal (MGISP e MDHC) e a UFPB, por meio do LAVID.',
+    objective: 'Tornar computadores, celulares e plataformas Web mais acessíveis para as pessoas surdas, oferecendo conteúdo em Libras, a sua língua natural de comunicação.',
     role: 'Líder da Equipe de Desenvolvimento no LAVID/UFPB (01/2021 a 12/2021). Gestão da equipe e alinhamento de prioridades com stakeholders públicos.',
     challenges: [
       ph('principais desafios do projeto'),
