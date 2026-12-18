@@ -126,7 +126,12 @@ export const projects: Project[] = [
     slug: 'rentai',
     category: 'Project Management | HealthTech',
     highlights: ['Gestão de 7 instituições.', '7 Work Packages.', 'Monitoramento de 43 entregas.', 'Gestão de requisitos e dependências.'],
-    images: [], // ex.: ['/projects/rentai/01.png'], arquivos em public/projects/rentai/
+    images: [
+      '/projects/rentai/01.png',
+      '/projects/rentai/02.png',
+      '/projects/rentai/03.png',
+      '/projects/rentai/04.png',
+    ],
     name: 'ReNTAI',
     tagline: 'Coordenação de um projeto nacional de saúde digital com múltiplas instituições.',
     tags: ['Saúde digital', 'Sete instituições', 'Coordenação'],
