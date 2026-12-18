@@ -59,7 +59,12 @@ export const projects: Project[] = [
     slug: 'amparo-maria',
     category: 'Project Management | GovTech | IA | Impacto social',
     highlights: ['Construção do zero.', 'Gestão de equipe e stakeholders.', 'Planejamento de sprints e entregas.', 'Resultado: dois primeiros lugares em premiação.'],
-    images: [], // ex.: ['/projects/amparo-maria/01.png'], arquivos em public/projects/amparo-maria/
+    images: [
+      '/projects/amparo-maria/01.png',
+      '/projects/amparo-maria/02.png',
+      '/projects/amparo-maria/03.png',
+      '/projects/amparo-maria/04.png',
+    ],
     name: 'Amparo Maria',
     tagline: 'Aplicativo de segurança e proteção para mulheres.',
     tags: ['Produto digital', 'iOS e Android', 'Setor público', 'Premiado'],
