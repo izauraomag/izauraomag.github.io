@@ -46,9 +46,13 @@ function Header() {
         {t.nav.map(([label, to]) => (
           <Link key={to} to={to}>{label}</Link>
         ))}
-        <button type="button" className="lang-switch" onClick={() => setLang(lang === 'pt' ? 'en' : 'pt')} aria-label={t.switchLabel} lang={lang === 'pt' ? 'en' : 'pt'}>
-          {t.switchTo}
-        </button>
+        <div className="lang-switch" role="group" aria-label="Language">
+          {([['pt', '🇧🇷', 'PT'], ['en', '🇺🇸', 'EN']] as const).map(([code, flag, label]) => (
+            <button key={code} type="button" className={lang === code ? 'on' : ''} aria-pressed={lang === code} lang={code} onClick={() => setLang(code)}>
+              <span aria-hidden="true">{flag}</span> {label}
+            </button>
+          ))}
+        </div>
       </nav>
     </header>
   )
@@ -184,7 +188,7 @@ function Home() {
         </ol>
         <div className="exp-links" data-reveal>
           <a className="link-line" href={profile.linkedin} target="_blank" rel="noreferrer">{t.linkedin}</a>
-          <a className="link-line" href="/CV_Izaura_Magalhaes.pdf" target="_blank" rel="noreferrer">{t.resume}</a>
+          <a className="link-line" href={t.resumeFile} target="_blank" rel="noreferrer">{t.resume}</a>
         </div>
       </section>
 

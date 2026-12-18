@@ -20,14 +20,13 @@ const ui = {
     seeCase: 'Ver case:',
     linkedin: 'Ver LinkedIn ↗',
     resume: 'Baixar currículo (PDF) ↓',
+    resumeFile: '/CV_Izaura_Magalhaes_PT.pdf',
     letsTalk: 'Vamos conversar?',
     email: 'E-mail',
     location: 'Localização',
     back: '← Todos os projetos',
     next: 'Próximo projeto',
     blocks: ['Contexto', 'Objetivo', 'Meu papel', 'Desafios', 'Execução', 'Resultados'],
-    switchTo: 'English',
-    switchLabel: 'Switch to English',
     metaTitle: 'Izaura Magalhães | Project Manager',
     metaDesc: 'Project Manager em produtos digitais e IA. Cases de Moises.ai, Amparo Maria, ReNTAI e VLibras. Disponível para São Paulo.',
   },
@@ -45,15 +44,14 @@ const ui = {
     recognitions: 'Recognition',
     seeCase: 'See case:',
     linkedin: 'View LinkedIn ↗',
-    resume: 'Download résumé (PDF, in Portuguese) ↓',
+    resume: 'Download résumé (PDF) ↓',
+    resumeFile: '/CV_Izaura_Magalhaes_EN.pdf',
     letsTalk: 'Let’s talk?',
     email: 'Email',
     location: 'Location',
     back: '← All projects',
     next: 'Next project',
     blocks: ['Context', 'Objective', 'My role', 'Challenges', 'Execution', 'Results'],
-    switchTo: 'PT',
-    switchLabel: 'Mudar para português',
     metaTitle: 'Izaura Magalhães | Project Manager',
     metaDesc: 'Project Manager in digital products and AI. Case studies from Moises.ai, Amparo Maria, ReNTAI and VLibras. Available to relocate to São Paulo.',
   },
@@ -61,19 +59,12 @@ const ui = {
 
 const data = { pt, en }
 
-const initialLang = (): Lang => {
-  const saved = localStorage.getItem('lang')
-  if (saved === 'pt' || saved === 'en') return saved
-  return navigator.language.toLowerCase().startsWith('pt') ? 'pt' : 'en'
-}
-
 interface Ctx { lang: Lang; setLang: (l: Lang) => void; c: typeof pt; t: typeof ui.pt }
 const LangContext = createContext<Ctx | null>(null)
 
 export function LangProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Lang>(initialLang)
+  const [lang, setLang] = useState<Lang>('pt')
   useEffect(() => {
-    localStorage.setItem('lang', lang)
     document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en'
     document.title = ui[lang].metaTitle
     document.querySelector('meta[name="description"]')?.setAttribute('content', ui[lang].metaDesc)
